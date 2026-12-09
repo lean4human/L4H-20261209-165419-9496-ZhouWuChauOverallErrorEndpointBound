@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard 2 ≤ d includes the qubit case and excludes dimensions zero and one from the source proposition.",
+      "clause": "rank-one-measurement-domain",
+      "conclusion": "The variables a, c and b represent A, A′ and B respectively, so the claim covers every intermediate choice for each endpoint pair.",
+      "definitions": "A labeled complete rank-one projective measurement is an ordered orthonormal basis up to its column phases. Every such measurement has a complex unitary matrix of column representatives.",
+      "dependencies": "Matrix.unitaryGroup and Fin encode the orthonormal columns and the number of labeled outcomes using Mathlib.",
+      "hypotheses": "The space is complex and finite-dimensional. The three unitary matrices all have the same index type Fin d.",
+      "nonvacuity": "The identity unitary supplies a labeled basis in each allowed dimension and each of the three roles can use it.",
+      "quantifiers": "The quantifier over every dimension d at least two precedes the universal quantifiers over all three measurement bases.",
+      "scope_and_credit": "The § II rank-one convention and the dimension quantifier in § IV Conjecture 3 determine the scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A density matrix can be singular. A change of phase of a unitary column cancels with its conjugate in its projector.",
+      "clause": "projectors-born-probabilities-and-density",
+      "conclusion": "The projections and states yield the normalized outcome distributions of equation (5) through the real trace pairing.",
+      "definitions": "The matrix vecMulVec of a column and its pointwise star is its rank-one projector. The Born probability is the trace pairing with that projector, as used in errorAt.",
+      "dependencies": "Mathlib provides vecMulVec, star, matrix trace and positive semidefiniteness. The Born pairing is inlined in the trace differences.",
+      "hypotheses": "A unitary column has norm one. IsDensity imposes positive semidefiniteness and the exact complex trace equation trace ρ = 1.",
+      "nonvacuity": "For d at least two the matrix I/d is positive semidefinite of trace one. Rank-one states are also admissible.",
+      "quantifiers": "The density condition applies to every state used in the later suprema, and every labeled basis column has a projector.",
+      "scope_and_credit": "Zhou, Wu and Chau specify the state space and Born probabilities in § II and equation (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a final projector already belongs to the intermediate measurement, the channel fixes it and its contribution to the disturbance vanishes.",
+      "clause": "nonselective-measurement-channel",
+      "conclusion": "By cyclicity of trace, tr(Φ_c(ρ)P) equals tr(ρ Φ_c(P)). This gives the observable-side representation in disturbanceAt.",
+      "definitions": "The unread output is the sum of P_k X P_k, where P_k is the rank-one column projector of that measurement.",
+      "dependencies": "The finite sum and matrix products use Mathlib. The trace identity follows by cyclicity on each summand and additivity of trace.",
+      "hypotheses": "The source uses a projective measurement with the outcome discarded. Unitary columns give self-adjoint projectors resolving the identity.",
+      "nonvacuity": "The channel is defined for every matrix. Applied to an admissible density matrix, the projection sum preserves positivity and trace.",
+      "quantifiers": "The channel sum ranges over every labeled index in Fin d for the specified intermediate unitary.",
+      "scope_and_credit": "The unread state is introduced in § II between equations (5) and (6), with its observable form used in equation (12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal projectors give zero error for their outcome. Projectors fixed by the channel give zero disturbance for their outcomes.",
+      "clause": "state-dependent-error-and-disturbance",
+      "conclusion": "The resulting numbers are ερ(A,A′) and ηρ(A′,B). For the second, cyclicity identifies the state and observable formulas for the unread map.",
+      "definitions": "The real trace differences are the Born probability differences. Absolute values and finite index suprema implement the infinity distance of the source.",
+      "dependencies": "The trace pairings of a Hermitian state and Hermitian effective projectors are real. Taking the real part therefore preserves each probability difference.",
+      "hypotheses": "The first comparison uses one fixed input state and the given labels. The disturbance applies the nonselective first measurement in the ordered pair.",
+      "nonvacuity": "Fin d is nonempty and finite at d at least two, so each coordinate supremum is the maximum of actual real values.",
+      "quantifiers": "For each fixed state the error ranges over the shared labels of A and A′. The disturbance ranges over the labels of the final measurement B.",
+      "scope_and_credit": "The distance and both state-dependent definitions are the choices of Zhou, Wu and Chau in equations (6) through (8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "States of every rank are included. The maxima may vanish at coincident measurements and may be attained in different states.",
+      "clause": "separate-state-suprema",
+      "conclusion": "Consequently the suprema equal the separate maxima in equations (9) and (10), and disturbance a b is the disturbance endpoint in equation (53).",
+      "definitions": "The predicates in the sSup sets collect exactly the real values of errorAt and disturbanceAt under IsDensity.",
+      "dependencies": "The compactness argument uses positivity, trace one and finite dimension. Disturbance uses the unread channel and the final outcome projections.",
+      "hypotheses": "The density set is nonempty and compact in every allowed finite dimension. Both functions are continuous finite maxima of absolute trace differences.",
+      "nonvacuity": "The state I/d gives an element in each value set. Every probability difference is bounded, so the real suprema apply to bounded sets.",
+      "quantifiers": "Each of error and disturbance takes its own supremum over all density matrices for its two specified unitary bases.",
+      "scope_and_credit": "The separate maxima originate in equations (9) and (10). Their sum is the quantity asked about in the companion equation (51).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints c = a and c given by a relabeling of b force respectively the error and disturbance summand to vanish.",
+      "clause": "overall-error-common-state",
+      "conclusion": "The supremum of the sum is the maximum in equation (11), and it supplies the left side of equation (52) in the paper.",
+      "definitions": "overallError uses the sum of errorAt ρ a c and disturbanceAt ρ c b with identical state arguments.",
+      "dependencies": "The separate state-dependent functions, the shared IsDensity predicate and the real supremum suffice to define the overall error.",
+      "hypotheses": "The rank-one measurements and density guard used in the preceding clauses also govern both summands here.",
+      "nonvacuity": "The density set contains I/d and the sum is bounded and continuous on this compact set, so it has a maximum.",
+      "quantifiers": "A single density matrix ρ supplies both terms in each element of the value set. The outer supremum ranges over all such states.",
+      "scope_and_credit": "Equation (11) defines this quantity and the fixed TrureTuring result addresses its use in equation (52).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the supplied labels already minimize the error, the identity realizes the minimum. Equal endpoint projectors up to relabeling give zero relaxed error.",
+      "clause": "second-endpoint-relabeling",
+      "conclusion": "relaxedError is the minimum of the labeled endpoint errors over the allowed representatives of the second measurement, as in equation (50).",
+      "definitions": "The row identity and column permutation in submatrix give new column i equal to old column π(i), implementing B^π.",
+      "dependencies": "Equiv.Perm and the invariance of Matrix.unitaryGroup under row and column reindexing supply the required relabeling.",
+      "hypotheses": "Relabeling preserves unitarity and changes labels only. The error in the common-state sum uses the supplied labels of A and A′.",
+      "nonvacuity": "The permutation type is finite and contains the identity, so the infimum is attained for every allowed pair.",
+      "quantifiers": "For each endpoint pair the infimum ranges over all permutations of Fin d, including the identity.",
+      "scope_and_credit": "Equation (50) supplies the outcome convention for the error endpoint used in equation (53).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At A′ = A the value is the disturbance endpoint. At an optimally relabeled B endpoint the value is the relaxed error endpoint.",
+      "clause": "endpoint-lower-bound",
+      "conclusion": "The Lean relation puts the minimum on the ≤ side and the overall error on the other side, exactly matching Δ ≥ f in equation (52).",
+      "definitions": "The right side in equation (53) is the smaller of the relaxed endpoint error and the disturbance induced by A before measurement B.",
+      "dependencies": "The target uses the projector, unread channel, state suprema and finite relabeling definitions above. It directly states the conjectured inequality.",
+      "hypotheses": "The two costs use the same A and B as the common-state overall error. The endpoint relabeling from equation (50) applies to the error cost.",
+      "nonvacuity": "Both endpoint choices are allowed unitary bases. Positive dimension ensures that the real suprema are over actual state-dependent values.",
+      "quantifiers": "The inequality holds in the proposed claim for all allowed dimensions and all triples without an extra basis or state condition.",
+      "scope_and_credit": "Zhou, Wu and Chau proposed equation (52) in 2015. The prior TrureTuring declaration result refutes this clause and addresses the common-state inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "440e12e02661f590ce9e0c07feda1bb6aa9a832e096c11046b696718a281a796",
+  "repository": "lean4human/L4H-20261209-165419-9496-ZhouWuChauOverallErrorEndpointBound",
+  "reviewer_operation": "site-review-98VjUiBTtDBLXOPkMfFmZBNJrytc9p5s5hGetmfowYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and definitions, the bilingual publication and arXiv:1509.03812v1 give the same rank-one complex measurement domain, state normalization, unread channel, state-dependent infinity distances, separate endpoint suprema, shared-state maximum and endpoint relabeling. Each obligation of equation (52) and its bound in (53) is anchored to the frozen README and Target. Equation (51) is a separately located companion question and the following endpoint remark supplies the endpoint context.",
+  "source_digest": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8",
+  "target_id": "proposition"
+}
