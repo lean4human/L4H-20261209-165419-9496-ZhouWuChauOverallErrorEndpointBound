@@ -24,6 +24,30 @@
           "value": "该不等式考察中间投影测量能否使最坏情形的总体误差低于两个端点的代价，其中第二个端点可以选取最优的结果标号。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and dimension one is excluded. At the endpoints A′ = A and A′ = B^π with a minimizing π, the displayed overall error takes the respective endpoint cost.",
+        "correspondence": {
+          "conclusion": "The overall error is at least the minimum of the relabeled endpoint error and the endpoint disturbance. Lean places that minimum to the left of ≤ and the overall error to its right.",
+          "correspondence": "Unitary columns give the source projectors. Cyclicity moves the unread channel to the final observable. Compactness and continuity identify the real suprema with maxima, and finite permutations identify the endpoint infimum with a minimum.",
+          "definitions": "The definitions use Born probabilities, the unread projective measurement channel, the infinity distance on labeled probability vectors and the shared-state maximum of the sum. The error endpoint is minimized over all outcome permutations.",
+          "hypotheses": "The dimension is any natural number at least two. A, A′ and B range over all ordered rank-one projective measurements on the same complex Hilbert space, with states positive semidefinite of trace one.",
+          "reviewer": "site-review-98VjUiBTtDBLXOPkMfFmZBNJrytc9p5s5hGetmfowYU",
+          "scope": "The target corresponds to equation (52) together with its defining formulas. Equation (51) is the companion question on the sum of separately maximized error and disturbance. The endpoint remark after (53) describes the two endpoint choices of the source conjecture.",
+          "source_statement": "Section IV Conjecture 3 equation (52), PDF page 7, states the overall-error bound using the cost in (53). Equation (50) on page 6 gives the endpoint relabeling, and § II on page 2 fixes the state-dependent quantities and their maxima."
+        },
+        "dependencies": "The frozen file imports Mathlib. Its finite real suprema and infima, complex matrix operations and unitary groups express the source definitions. The separately pinned TrureTuring reference is for the disproof submission.",
+        "domains": "The measurements are complex unitary bases indexed by Fin d. The state quantifier ranges over all complex d by d positive semidefinite matrices of trace one.",
+        "evidence": {
+          "audit_sha256": "e7a1e51354c7a1e2bdbb0c09fb49cd7bcf787da14b06bed8c184b258199b9b34",
+          "owner_pull_request": 1,
+          "proposal_sha256": "440e12e02661f590ce9e0c07feda1bb6aa9a832e096c11046b696718a281a796"
+        },
+        "nonvacuity": "The identity gives a unitary measurement and dividing the identity matrix by d gives a density matrix in each permitted dimension. The outcome and permutation sets are finite and nonempty.",
+        "preparer": "site-publication-54f4c846deb7bfa521333012ae552e873f23ca29",
+        "reviewer": "site-review-98VjUiBTtDBLXOPkMfFmZBNJrytc9p5s5hGetmfowYU",
+        "source_sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8",
+        "target_digest": "6d5b486106ba97c75049e863cf7f3c2b4d694cb34fef818fad33dcf244f58019"
+      },
       "source": {
         "authors": [
           "S. S. Zhou",
@@ -36,7 +60,7 @@
         "revision": "54f4c846deb7bfa521333012ae552e873f23ca29",
         "sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d5b486106ba97c75049e863cf7f3c2b4d694cb34fef818fad33dcf244f58019"
     }
   }
