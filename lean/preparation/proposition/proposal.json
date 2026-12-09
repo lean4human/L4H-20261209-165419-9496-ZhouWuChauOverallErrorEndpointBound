@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$ and every triple of rank-one projective measurements $A,A',B$ on $\\mathbb C^d$",
+      "id": "rank-one-measurement-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ a c b : unitaryGroup (Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A measurement $X$ is given by an ordered orthonormal basis $(x_i)_{i=1}^d$, with projectors $P_i^X=x_i x_i^*$ and outcome probabilities $p_i^X(\\rho)=\\operatorname{tr}(\\rho P_i^X)$. Each density matrix $\\rho$ is positive semidefinite and has trace $1$.",
+      "id": "projectors-born-probabilities-and-density",
+      "lean_fragment": "/-- Rank-one projector onto the column for outcome `i`. -/\nnoncomputable def ZhouWuChauEndpoint.projector {d : ℕ}\n    (a : unitaryGroup (Fin d) ℂ) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  vecMulVec (fun k => a.val k i) (star (fun k => a.val k i))\n\nopen ZhouWuChauEndpoint\n\n/-- The nonselective measurement map on matrices. -/\nnoncomputable def ZhouWuChauEndpoint.unread {d : ℕ}\n    (c : unitaryGroup (Fin d) ℂ) (x : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ k, projector c k * x * projector c k\n\n/-- Density matrices are positive semidefinite and have trace one. -/\ndef ZhouWuChauEndpoint.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Phi_X(\\rho)=\\sum_{i=1}^d P_i^X\\rho P_i^X$ for the state after measurement with the outcome discarded.",
+      "id": "nonselective-measurement-channel",
+      "lean_fragment": "/-- The nonselective measurement map on matrices. -/\nnoncomputable def ZhouWuChauEndpoint.unread {d : ℕ}\n    (c : unitaryGroup (Fin d) ℂ) (x : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ k, projector c k * x * projector c k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $D(p,q)=\\max_i|p_i-q_i|$, set\n\n$$\\varepsilon_\\rho(X,Y)=D\\bigl(p^X(\\rho),p^Y(\\rho)\\bigr),\\qquad\\eta_\\rho(X,Y)=D\\bigl(p^Y(\\rho),p^Y(\\Phi_X(\\rho))\\bigr).$$",
+      "id": "state-dependent-error-and-disturbance",
+      "lean_fragment": "/-- Infinity distance between the labeled outcome distributions. -/\nnoncomputable def ZhouWuChauEndpoint.errorAt {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (a c : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨆ i, |(trace (ρ * (projector a i - projector c i))).re|\n\n/-- Infinity distance of the last measurement's distributions before and after the intermediate\nmeasurement. The nonselective map acts on the final projector by cyclicity of trace. -/\nnoncomputable def ZhouWuChauEndpoint.disturbanceAt {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨆ j, |(trace (ρ * (projector b j - unread c (projector b j)))).re|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\varepsilon(X,Y)=\\max_\\rho\\varepsilon_\\rho(X,Y)$ and $\\eta(X,Y)=\\max_\\rho\\eta_\\rho(X,Y)$, with maxima over all density matrices.",
+      "id": "separate-state-suprema",
+      "lean_fragment": "/-- The worst labeled error over density matrices. -/\nnoncomputable def ZhouWuChauEndpoint.error {d : ℕ} (a c : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = errorAt ρ a c}\n\n/-- The worst disturbance over density matrices. -/\nnoncomputable def ZhouWuChauEndpoint.disturbance {d : ℕ} (c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = disturbanceAt ρ c b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two terms inside the maximum are evaluated in the same density matrix.",
+      "id": "overall-error-common-state",
+      "lean_fragment": "/-- Overall error maximizes the sum evaluated in one common density matrix. -/\nnoncomputable def ZhouWuChauEndpoint.overallError {d : ℕ}\n    (a c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = errorAt ρ a c + disturbanceAt ρ c b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a permutation $\\pi$ of the $d$ outcomes, $B^\\pi$ has the ordered projectors $(P_{\\pi(i)}^B)_i$. The endpoint error is $\\varepsilon_{\\mathrm{rel}}(A,B)=\\min_{\\pi\\in S_d}\\varepsilon(A,B^\\pi)$. The comparison between $A$ and $A'$ in $\\Delta$ uses their given outcome labels.",
+      "id": "second-endpoint-relabeling",
+      "lean_fragment": "/-- Relabel outcomes by permuting the columns of the measurement basis. -/\nnoncomputable def ZhouWuChauEndpoint.relabel {d : ℕ} (b : unitaryGroup (Fin d) ℂ)\n    (π : Equiv.Perm (Fin d)) : unitaryGroup (Fin d) ℂ :=\n  ⟨b.val.submatrix (Equiv.refl _) π, Matrix.submatrix_equiv_mem_unitary.mpr b.property⟩\n\n/-- Endpoint error minimized over the relabelings of the second measurement. -/\nnoncomputable def ZhouWuChauEndpoint.relaxedError {d : ℕ}\n    (a b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨅ π : Equiv.Perm (Fin d), error a (relabel b π)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Delta(A,A',B)=\\max_\\rho\\bigl(\\varepsilon_\\rho(A,A')+\\eta_\\rho(A',B)\\bigr)\\ \\ge\\ \\min\\{\\varepsilon_{\\mathrm{rel}}(A,B),\\eta(A,B)\\}?$$",
+      "id": "endpoint-lower-bound",
+      "lean_fragment": "/-- Equation (52) of Conjecture 3 in arXiv:1509.03812v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ a c b : unitaryGroup (Fin d) ℂ,\n    min (ZhouWuChauEndpoint.relaxedError a b) (ZhouWuChauEndpoint.disturbance a b) ≤\n      ZhouWuChauEndpoint.overallError a c b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54f4c846deb7bfa521333012ae552e873f23ca29",
+  "reading": {
+    "en": {
+      "contribution": "The target states equation (52) over all finite complex measurement bases and encodes equation (50) by permuting the second endpoint. The fixed TrureTuring result provides a dimension-three disproof of this universal claim.",
+      "credit": "S. S. Zhou, Shengjun Wu and H. F. Chau proposed the bound in Conjecture 3 of arXiv:1509.03812v1. TrureTuring supplies the formal disproof in ErrorDisturbanceEndpointRefutation.result at the recorded revision.",
+      "motivation": "The endpoint bound asks whether an intermediate rank-one projective measurement can lower worst-case overall error below both endpoint costs when the error and disturbance are evaluated in a common state.",
+      "statement": "For every integer $d\\ge 2$ and every triple of rank-one projective measurements $A,A',B$ on $\\mathbb C^d$, does the overall error obey the endpoint lower bound\n\n$$\\Delta(A,A',B)=\\max_\\rho\\bigl(\\varepsilon_\\rho(A,A')+\\eta_\\rho(A',B)\\bigr)\\ \\ge\\ \\min\\{\\varepsilon_{\\mathrm{rel}}(A,B),\\eta(A,B)\\}?$$\n\nThe two terms inside the maximum are evaluated in the same density matrix.",
+      "title": "Zhou–Wu–Chau Conjecture 3 on the endpoint lower bound for overall error (Eq. 52)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化式 (52) 对有限维复空间正交测量基的全称量词，并用第二个端点的结果排列编码式 (50)。TrureTuring 的固定声明用三维反例否证该全称命题。",
+      "credit": "S. S. Zhou、Shengjun Wu 和 H. F. Chau 在 arXiv:1509.03812v1 的猜想 3 提出该下界。形式化否证来自 TrureTuring 固定提交中的 ErrorDisturbanceEndpointRefutation.result。",
+      "motivation": "端点下界考察是否存在一个秩一投影中间测量，使同一密度矩阵上计算误差与扰动后所得的最坏总体误差低于两个端点的代价。",
+      "statement": "对每个整数 $d\\ge 2$ 及 $\\mathbb C^d$ 上任意三个秩一投影测量 $A,A',B$，总体误差是否满足端点下界\n\n$$\\Delta(A,A',B)=\\max_\\rho\\bigl(\\varepsilon_\\rho(A,A')+\\eta_\\rho(A',B)\\bigr)\\ \\ge\\ \\min\\{\\varepsilon_{\\mathrm{rel}}(A,B),\\eta(A,B)\\}\\,?$$\n\n最大值内的误差和扰动在同一个密度矩阵上计算。",
+      "title": "Zhou–Wu–Chau 猜想 3 的总体误差端点下界（式 52）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165419-9496-ZhouWuChauOverallErrorEndpointBound",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and dimension one is excluded. At the endpoints A′ = A and A′ = B^π with a minimizing π, the displayed overall error takes the respective endpoint cost.",
+    "correspondence": {
+      "conclusion": "The overall error is at least the minimum of the relabeled endpoint error and the endpoint disturbance. Lean places that minimum to the left of ≤ and the overall error to its right.",
+      "correspondence": "Unitary columns give the source projectors. Cyclicity moves the unread channel to the final observable. Compactness and continuity identify the real suprema with maxima, and finite permutations identify the endpoint infimum with a minimum.",
+      "definitions": "The definitions use Born probabilities, the unread projective measurement channel, the infinity distance on labeled probability vectors and the shared-state maximum of the sum. The error endpoint is minimized over all outcome permutations.",
+      "hypotheses": "The dimension is any natural number at least two. A, A′ and B range over all ordered rank-one projective measurements on the same complex Hilbert space, with states positive semidefinite of trace one.",
+      "reviewer": "site-review-98VjUiBTtDBLXOPkMfFmZBNJrytc9p5s5hGetmfowYU",
+      "scope": "The target corresponds to equation (52) together with its defining formulas. Equation (51) is the companion question on the sum of separately maximized error and disturbance. The endpoint remark after (53) describes the two endpoint choices of the source conjecture.",
+      "source_statement": "Section IV Conjecture 3 equation (52), PDF page 7, states the overall-error bound using the cost in (53). Equation (50) on page 6 gives the endpoint relabeling, and § II on page 2 fixes the state-dependent quantities and their maxima."
+    },
+    "dependencies": "The frozen file imports Mathlib. Its finite real suprema and infima, complex matrix operations and unitary groups express the source definitions. The separately pinned TrureTuring reference is for the disproof submission.",
+    "domains": "The measurements are complex unitary bases indexed by Fin d. The state quantifier ranges over all complex d by d positive semidefinite matrices of trace one.",
+    "nonvacuity": "The identity gives a unitary measurement and dividing the identity matrix by d gives a density matrix in each permitted dimension. The outcome and permutation sets are finite and nonempty.",
+    "preparer": "site-publication-54f4c846deb7bfa521333012ae552e873f23ca29",
+    "reviewer": "site-review-98VjUiBTtDBLXOPkMfFmZBNJrytc9p5s5hGetmfowYU",
+    "source_sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8",
+    "target_digest": "6d5b486106ba97c75049e863cf7f3c2b4d694cb34fef818fad33dcf244f58019"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. S. Zhou",
+      "Shengjun Wu",
+      "H. F. Chau"
+    ],
+    "locator": "arXiv:1509.03812v1, Section IV, Conjecture 3, equation (52) and the endpoint bound in equation (53), PDF p. 7. Equation (50), p. 6, gives the relabeling convention. Section II, equations (5)–(11), p. 2, gives the state-dependent quantities and overall error.",
+    "path": "README.md",
+    "prior_credit": "Zhou, Wu and Chau posed the general inequality as equation (52) of Conjecture 3 in the 2015 preprint. Their Theorem 1, equations (35)–(36), proves a lower bound for dimension two. The cited TrureTuring declaration refutes equation (52) in dimension three.",
+    "revision": "54f4c846deb7bfa521333012ae552e873f23ca29",
+    "sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8"
+  },
+  "source_digest": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8",
+  "sources": {
+    "README.md": {
+      "sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix\nopen Matrix\n\n/-- Rank-one projector onto the column for outcome `i`. -/\nnoncomputable def ZhouWuChauEndpoint.projector {d : ℕ}\n    (a : unitaryGroup (Fin d) ℂ) (i : Fin d) : Matrix (Fin d) (Fin d) ℂ :=\n  vecMulVec (fun k => a.val k i) (star (fun k => a.val k i))\n\nopen ZhouWuChauEndpoint\n\n/-- The nonselective measurement map on matrices. -/\nnoncomputable def ZhouWuChauEndpoint.unread {d : ℕ}\n    (c : unitaryGroup (Fin d) ℂ) (x : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ k, projector c k * x * projector c k\n\n/-- Density matrices are positive semidefinite and have trace one. -/\ndef ZhouWuChauEndpoint.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ trace ρ = 1\n\n/-- Infinity distance between the labeled outcome distributions. -/\nnoncomputable def ZhouWuChauEndpoint.errorAt {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (a c : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨆ i, |(trace (ρ * (projector a i - projector c i))).re|\n\n/-- Infinity distance of the last measurement's distributions before and after the intermediate\nmeasurement. The nonselective map acts on the final projector by cyclicity of trace. -/\nnoncomputable def ZhouWuChauEndpoint.disturbanceAt {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨆ j, |(trace (ρ * (projector b j - unread c (projector b j)))).re|\n\n/-- The worst labeled error over density matrices. -/\nnoncomputable def ZhouWuChauEndpoint.error {d : ℕ} (a c : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = errorAt ρ a c}\n\n/-- The worst disturbance over density matrices. -/\nnoncomputable def ZhouWuChauEndpoint.disturbance {d : ℕ} (c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = disturbanceAt ρ c b}\n\n/-- Overall error maximizes the sum evaluated in one common density matrix. -/\nnoncomputable def ZhouWuChauEndpoint.overallError {d : ℕ}\n    (a c b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  sSup {t | ∃ ρ, IsDensity ρ ∧ t = errorAt ρ a c + disturbanceAt ρ c b}\n\n/-- Relabel outcomes by permuting the columns of the measurement basis. -/\nnoncomputable def ZhouWuChauEndpoint.relabel {d : ℕ} (b : unitaryGroup (Fin d) ℂ)\n    (π : Equiv.Perm (Fin d)) : unitaryGroup (Fin d) ℂ :=\n  ⟨b.val.submatrix (Equiv.refl _) π, Matrix.submatrix_equiv_mem_unitary.mpr b.property⟩\n\n/-- Endpoint error minimized over the relabelings of the second measurement. -/\nnoncomputable def ZhouWuChauEndpoint.relaxedError {d : ℕ}\n    (a b : unitaryGroup (Fin d) ℂ) : ℝ :=\n  ⨅ π : Equiv.Perm (Fin d), error a (relabel b π)\n\n/-- Equation (52) of Conjecture 3 in arXiv:1509.03812v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ a c b : unitaryGroup (Fin d) ℂ,\n    min (ZhouWuChauEndpoint.relaxedError a b) (ZhouWuChauEndpoint.disturbance a b) ≤\n      ZhouWuChauEndpoint.overallError a c b\n",
+    "state": "preparing",
+    "target_digest": "6d5b486106ba97c75049e863cf7f3c2b4d694cb34fef818fad33dcf244f58019"
+  },
+  "target_id": "proposition"
+}
