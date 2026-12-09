@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165419-9496-ZhouWuChauOverallErrorEndpointBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$ and every triple of rank-one projective measurements $A,A',B$ on $\\mathbb C^d$, does the overall error obey the endpoint lower bound\n\n$$\\Delta(A,A',B)=\\max_\\rho\\bigl(\\varepsilon_\\rho(A,A')+\\eta_\\rho(A',B)\\bigr)\\ \\ge\\ \\min\\{\\varepsilon_{\\mathrm{rel}}(A,B),\\eta(A,B)\\}?$$\n\nThe two terms inside the maximum are evaluated in the same density matrix.",
+          "title": "Zhou–Wu–Chau Conjecture 3 on the endpoint lower bound for overall error (Eq. 52)",
+          "value": "The inequality asks whether choosing an intermediate projective measurement can reduce the worst-case overall error below both endpoint costs, with the second endpoint allowed its best outcome labeling."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$ 及 $\\mathbb C^d$ 上任意三个秩一投影测量 $A,A',B$，总体误差是否满足端点下界\n\n$$\\Delta(A,A',B)=\\max_\\rho\\bigl(\\varepsilon_\\rho(A,A')+\\eta_\\rho(A',B)\\bigr)\\ \\ge\\ \\min\\{\\varepsilon_{\\mathrm{rel}}(A,B),\\eta(A,B)\\}\\,?$$\n\n最大值内的误差和扰动在同一个密度矩阵上计算。",
+          "title": "Zhou–Wu–Chau 猜想 3 的总体误差端点下界（式 52）",
+          "value": "该不等式考察中间投影测量能否使最坏情形的总体误差低于两个端点的代价，其中第二个端点可以选取最优的结果标号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. S. Zhou",
+          "Shengjun Wu",
+          "H. F. Chau"
+        ],
+        "locator": "arXiv:1509.03812v1, Section IV, Conjecture 3, equation (52) and the endpoint bound in equation (53), PDF p. 7. Equation (50), p. 6, gives the relabeling convention. Section II, equations (5)–(11), p. 2, gives the state-dependent quantities and overall error.",
+        "path": "README.md",
+        "prior_credit": "Zhou, Wu and Chau posed the general inequality as equation (52) of Conjecture 3 in the 2015 preprint. Their Theorem 1, equations (35)–(36), proves a lower bound for dimension two. The cited TrureTuring declaration refutes equation (52) in dimension three.",
+        "revision": "54f4c846deb7bfa521333012ae552e873f23ca29",
+        "sha256": "afac8a4a568c03a7285b19c12cfe184df1eb7c7197bc687815a310f032d1aaf8"
+      },
+      "state": "preparing",
+      "target_digest": "6d5b486106ba97c75049e863cf7f3c2b4d694cb34fef818fad33dcf244f58019"
+    }
+  }
 }
